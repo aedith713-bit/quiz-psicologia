@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Evaluación Psicológica</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+  .quiz-container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  .question { font-size: 18px; margin-bottom: 10px; }
+  .options { list-style: none; padding: 0; }
+  .options li { margin-bottom: 8px; }
+  button { margin-top: 10px; padding: 10px 20px; background: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  .result { font-weight: bold; margin-top: 15px; }
+  img { max-width: 100%; margin: 10px 0; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <h2>Quiz: Aplicaciones y consecuencias de la evaluación psicológica</h2>
+  <div id="quiz"></div>
+  <button onclick="checkAnswer()">Responder</button>
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "¿Qué es una prueba psicológica?",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Writing-exam.svg/640px-Writing-exam.svg.png",
+    options: [
+      "Una observación casual del comportamiento",
+      "Un procedimiento para medir habilidades, aptitudes, conocimientos, personalidad, etc.",
+      "Una conversación libre entre psicólogo y paciente"
+    ],
+    answer: 1
+  },
+  {
+    question: "El examinador puede influir en los resultados de una prueba psicológica.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Psychologist_testing.svg/512px-Psychologist_testing.svg.png",
+    options: ["Verdadero", "Falso"],
+    answer: 0
+  },
+  {
+    question: "Arrastra el concepto correcto: 'Selección' corresponde a...",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Multiple_choice_exam.svg/512px-Multiple_choice_exam.svg.png",
+    options: [
+      "Elegir a los mejores candidatos para un puesto o estudio",
+      "Asignar al nivel educativo apropiado",
+      "Identificar posibles problemas o talentos"
+    ],
+    answer: 0
+  }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  let quizDiv = document.getElementById("quiz");
+  quizDiv.innerHTML = `
+    <div class="question">${q.question}</div>
+    <img src="${q.image}" alt="Imagen de apoyo">
+    <ul class="options">
+      ${q.options.map((opt, i) =>
+        `<li><input type="radio" name="option" value="${i}"> ${opt}</li>`
+      ).join('')}
+    </ul>
+  `;
+  document.getElementById("result").innerHTML = "";
+}
+
+function checkAnswer() {
+  let selected = document.querySelector('input[name="option"]:checked');
+  if (!selected) {
+    alert("Selecciona una respuesta");
+    return;
+  }
+  let answer = parseInt(selected.value);
+  if (answer === quizData[currentQuestion].answer) {
+    document.getElementById("result").innerHTML = "✅ ¡Correcto!";
+  } else {
+    document.getElementById("result").innerHTML = "❌ Incorrecto.";
+  }
+  if (currentQuestion < quizData.length - 1) {
+    currentQuestion++;
+    setTimeout(loadQuestion, 1500);
+  } else {
+    setTimeout(() => {
+      document.getElementById("quiz").innerHTML = "<h3>Has completado el quiz 🎉</h3>";
+      document.querySelector("button").style.display = "none";
+      document.getElementById("result").innerHTML = "";
+    }, 1500);
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
